@@ -1,0 +1,490 @@
+Introduction to SQL
+SQL (Structured Query Language): SQL is a language used to communicate with relational databases to store, retrieve, manipulate and manage data.
+Types of SQL Commands
+Category	Full form	Commands
+DDL	Data Definition Language	CREATE, ALTER, DROP, TRUNCATE
+DML	Data Manipulation Language	INSERT, UPDATE, DELETE
+DQL	Data Query Language	SELECT
+DCL	Data Control Language	GRANT, REVOKE
+TCL	Transaction Control Language	COMMIT, ROLLBACK, SAVEPOINT
+
+Note: SELECT is classified separately as DQL, although some learning materials group it with DML.
+
+2. DDL – Data Definition Language
+Definition: DDL commands are used to create, modify and delete the structure of database objects such as tables and databases.
+A. CREATE
+Definition: CREATE is used to create new database objects such as databases and tables.
+
+When to use: When you want to create a new database or table.
+
+Syntax:
+CREATE TABLE table_name (
+    column1 datatype constraint,
+    column2 datatype constraint
+);
+
+
+Example:
+CREATE TABLE student (
+    studentID CHAR(10) PRIMARY KEY,
+    studentname VARCHAR(50) NOT NULL,
+    studentlastname VARCHAR(50),
+    studentmarks INT NOT NULL
+);
+
+
+Create a database:
+CREATE DATABASE placement_db;
+
+
+B. ALTER
+Definition: ALTER is used to modify the structure of an existing table.
+
+When to use: When you want to add, modify or rename columns.
+
+1. ADD – Add a new column
+
+Syntax:
+ALTER TABLE table_name
+ADD COLUMN column_name datatype;
+
+
+Example:
+ALTER TABLE student
+ADD COLUMN subject INT;
+
+
+2. MODIFY – Change datatype or properties
+
+Syntax:
+ALTER TABLE table_name
+MODIFY COLUMN column_name datatype;
+
+
+Example:
+ALTER TABLE student
+MODIFY COLUMN studentlastname VARCHAR(40);
+
+
+3. RENAME COLUMN – Change column name
+
+Syntax:
+ALTER TABLE table_name
+RENAME COLUMN old_column_name TO new_column_name;
+
+
+Example:
+ALTER TABLE student
+RENAME COLUMN studentmarks TO marks;
+
+
+C. DROP
+Definition: DROP is used to delete an entire database object, including its structure and data.
+
+When to use: When you no longer need a table or database.
+
+Syntax:
+DROP TABLE table_name;
+
+
+Example:
+DROP TABLE student;
+
+
+To delete a database:
+DROP DATABASE placement_db;
+
+
+D. TRUNCATE
+Definition: TRUNCATE is used to delete all records from a table while retaining its structure.
+
+When to use: When you want to remove all records but keep the table for future use.
+
+Syntax:
+TRUNCATE TABLE table_name;
+
+
+Example:
+TRUNCATE TABLE student;
+
+
+DDL Quick Comparison
+Command	What it does	Structure retained?
+CREATE	Creates a new table	Creates structure
+ALTER	Modifies structure	Yes
+DROP	Deletes table	No
+TRUNCATE	Deletes all records	Yes
+
+
+3. DML – Data Manipulation Language
+Definition: DML commands are used to insert, update and delete data stored inside database tables.
+
+DML includes three main commands: INSERT, UPDATE and DELETE.
+A. INSERT
+Definition: INSERT is used to add new records (rows) into an existing table.
+
+When to use: When you want to store new data in a table.
+
+1. Insert values into specific columns
+
+Syntax:
+INSERT INTO table_name (column1, column2)
+VALUES (value1, value2);
+
+
+Example:
+INSERT INTO student
+(studentID, studentname, studentmarks)
+VALUES
+('ST101', 'Sinchan', 90);
+
+
+Here, studentlastname is omitted. It receives NULL if no default is defined and the column allows NULL.
+
+2. Insert values into all columns
+
+Syntax:
+INSERT INTO table_name
+VALUES (value1, value2, value3);
+
+
+Example:
+INSERT INTO student
+VALUES ('ST102', 'Rahul', 'Sharma', 85);
+
+
+Here, values must be supplied in the exact order of the table columns.
+
+You can also explicitly insert NULL into a nullable column:
+INSERT INTO student
+VALUES ('ST103', 'Aman', NULL, 88);
+
+
+Important points:
+- Use single quotes for string values.
+- Numeric values generally don't require quotes.
+- When specifying columns, you can omit nullable or defaulted columns.
+- Without column names, provide values for all columns in their defined order.
+B. UPDATE
+Definition: UPDATE is used to modify existing records in a table.
+
+When to use: When you want to change the value of one or more existing records.
+
+Syntax:
+UPDATE table_name
+SET column_name = new_value
+WHERE condition;
+
+
+Example:
+UPDATE student
+SET studentmarks = 95
+WHERE studentID = 'ST101';
+
+
+This updates the marks of the student whose ID is ST101.
+
+Important point:
+
+Always use WHERE when you intend to update specific records.
+
+Without WHERE:
+UPDATE student
+SET studentmarks = 95;
+
+
+All rows will be updated.
+C. DELETE
+Definition: DELETE is used to remove records from an existing table.
+
+When to use: When you want to delete specific records or all records.
+
+1. Delete a specific record
+
+Syntax:
+DELETE FROM table_name
+WHERE condition;
+
+
+Example:
+DELETE FROM student
+WHERE studentID = 'ST101';
+
+
+2. Delete all records
+
+Syntax:
+DELETE FROM table_name;
+
+
+Example:
+DELETE FROM student;
+
+
+Important points:
+- DELETE with WHERE removes selected records.
+- DELETE without WHERE removes all records.
+- The table structure remains intact.
+
+4. DQL – Data Query Language
+Definition: DQL commands are used to retrieve or fetch data from database tables.
+
+DQL primarily includes SELECT.
+A. SELECT
+Definition: SELECT is used to retrieve data from one or more database tables.
+
+When to use: When you want to view specific columns or all records from a table.
+
+1. Select specific columns
+
+Syntax:
+SELECT column_name
+FROM table_name;
+
+
+Example:
+SELECT studentname, studentmarks
+FROM student;
+
+
+2. Select all columns
+
+Syntax:
+SELECT *
+FROM table_name;
+
+
+Example:
+SELECT *
+FROM student;
+
+
+Here, * represents all columns.
+
+3. Select distinct values
+
+Syntax:
+SELECT DISTINCT column_name
+FROM table_name;
+
+
+Example:
+SELECT DISTINCT studentlastname
+FROM student;
+
+
+Returns unique, non-duplicate values.
+
+Important points:
+- SELECT does not modify the stored records.
+- DISTINCT removes duplicate rows from the selected result.
+- WHERE can be used to filter records.
+Example:
+SELECT *
+FROM student
+WHERE studentmarks > 80;
+
+
+
+5. DCL – Data Control Language
+Definition: DCL commands are used to control access and permissions on database objects.
+
+These permissions are generally managed by the Database Administrator (DBA) or other authorized users.
+
+DCL includes two main commands: GRANT and REVOKE.
+A. GRANT
+Definition: GRANT is used to provide privileges or permissions to database users.
+
+When to use: When you want to allow a user to perform specific operations on a database object.
+
+Syntax:
+GRANT privilege
+ON database_name.table_name
+TO 'username'@'localhost';
+
+
+Example:
+GRANT INSERT, UPDATE
+ON placement_db.student
+TO 'username'@'localhost';
+
+
+This provides INSERT and UPDATE permissions on the student table.
+B. REVOKE
+Definition: REVOKE is used to withdraw previously granted permissions from database users.
+
+When to use: When you want to remove permissions previously given to a user.
+
+Syntax:
+REVOKE privilege
+ON database_name.table_name
+FROM 'username'@'localhost';
+
+
+Example:
+REVOKE INSERT, UPDATE
+ON placement_db.student
+FROM 'username'@'localhost';
+
+
+This withdraws INSERT and UPDATE permissions.
+
+Important points:
+GRANT	REVOKE
+Provides permissions	Withdraws permissions
+Uses TO	Uses FROM
+Allows access	Removes specified access
+
+
+6. TCL – Transaction Control Language
+Definition: TCL commands are used to manage transactions in a database.
+
+A transaction is a group of SQL operations treated as a logical unit of work.
+
+TCL includes COMMIT, ROLLBACK and SAVEPOINT.
+A. COMMIT
+Definition: COMMIT is used to permanently save the changes made during a transaction.
+
+When to use: When you want to save the transaction changes.
+
+Syntax:
+COMMIT;
+
+
+Example:
+START TRANSACTION;
+
+UPDATE student
+SET studentmarks = 95
+WHERE studentID = 'ST101';
+
+COMMIT;
+
+
+The update is committed to the database.
+B. ROLLBACK
+Definition: ROLLBACK is used to undo uncommitted changes made during a transaction.
+
+When to use: When you want to cancel changes before committing them.
+
+Syntax:
+ROLLBACK;
+
+
+Example:
+START TRANSACTION;
+
+UPDATE student
+SET studentmarks = 50
+WHERE studentID = 'ST101';
+
+ROLLBACK;
+
+
+The uncommitted update is undone.
+
+Important points:
+- ROLLBACK can undo uncommitted transactional changes.
+- ROLLBACK cannot undo changes that have already been committed.
+- These examples assume a transactional storage engine such as InnoDB.
+C. SAVEPOINT
+Definition: SAVEPOINT is used to create a specific point inside a transaction to which you can roll back.
+
+When to use: When you want to undo only some operations instead of the entire transaction.
+
+Syntax:
+SAVEPOINT savepoint_name;
+
+
+To roll back to a savepoint:
+ROLLBACK TO SAVEPOINT savepoint_name;
+
+
+Example:
+START TRANSACTION;
+
+UPDATE student
+SET studentmarks = 90
+WHERE studentID = 'ST101';
+
+SAVEPOINT sp1;
+
+UPDATE student
+SET studentmarks = 95
+WHERE studentID = 'ST102';
+
+ROLLBACK TO SAVEPOINT sp1;
+
+COMMIT;
+
+
+Execution:
+1. Transaction starts.
+2. ST101 marks are updated to 90.
+3. Savepoint sp1 is created.
+4. ST102 marks are updated to 95.
+5. Rollback to sp1 undoes the second update.
+6. COMMIT saves the first update.
+Important TCL Comparison
+Command	Purpose
+COMMIT	Saves transaction changes
+ROLLBACK	Undoes uncommitted changes
+SAVEPOINT	Creates a rollback point
+
+
+7. Most Important Interview Comparisons
+These are frequently asked in SQL fresher interviews.
+A. DELETE vs TRUNCATE vs DROP
+Feature	DELETE	TRUNCATE	DROP
+Category	DML	DDL	DDL
+Deletes records	Yes	Yes, all	Yes
+Deletes structure	No	No	Yes
+WHERE condition	Yes	No	No
+Can delete selected rows	Yes	No	No
+Table remains	Yes	Yes	No
+
+Remember:
+- DELETE → Remove selected or all records.
+- TRUNCATE → Remove all records.
+- DROP → Remove the entire table.
+B. DDL vs DML
+DDL	DML
+Deals with structure	Deals with data
+CREATE, ALTER, DROP, TRUNCATE	INSERT, UPDATE, DELETE
+Defines database objects	Manipulates records
+
+C. COMMIT vs ROLLBACK
+COMMIT	ROLLBACK
+Saves changes	Undoes uncommitted changes
+Changes become permanent	Changes are cancelled
+Cannot be undone using ROLLBACK	Works before COMMIT
+
+
+8. Complete SQL Commands at a Glance
+Use this table for quick revision before interviews.
+Category	Command	One-line definition
+DDL	CREATE	Creates database objects
+DDL	ALTER	Modifies structure
+DDL	DROP	Deletes database objects
+DDL	TRUNCATE	Deletes all records
+DML	INSERT	Adds new records
+DML	UPDATE	Modifies existing records
+DML	DELETE	Deletes records
+DQL	SELECT	Retrieves records
+DCL	GRANT	Gives permissions
+DCL	REVOKE	Withdraws permissions
+TCL	COMMIT	Saves transaction
+TCL	ROLLBACK	Undoes uncommitted changes
+TCL	SAVEPOINT	Creates a rollback point
+
+9. Important MySQL Practical Notes
+1. SQL keywords are case-insensitive in MySQL.
+2. Every SQL statement should end with a semicolon.
+3. VARCHAR stores variable-length strings.
+4. CHAR stores fixed-length strings.
+5. PRIMARY KEY cannot contain NULL or duplicate values.
+6. FOREIGN KEY establishes a relationship between tables.
+7. UPDATE without WHERE modifies all rows.
+8. DELETE without WHERE deletes all rows.
+9. TRUNCATE retains the table structure.
+10. DROP removes the complete table.
